@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" fill="none">
+  <defs>
+    <linearGradient id="arsBg" x1="0" y1="0" x2="1200" y2="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#050811"/>
+      <stop offset="100%" stop-color="#091020"/>
+    </linearGradient>
+    <linearGradient id="arsBorder" x1="0" y1="0" x2="1200" y2="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.45"/>
+      <stop offset="50%" stop-color="#1E293B" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0.45"/>
+    </linearGradient>
+    <linearGradient id="barBlue" x1="0" y1="0" x2="200" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <linearGradient id="barPurple" x1="0" y1="0" x2="200" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#A855F7"/>
+    </linearGradient>
+    <clipPath id="arsClip">
+      <rect x="2" y="2" width="1196" height="316" rx="16"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .mono { font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .sans { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 1; }
+    }
+    @keyframes scanBar {
+      0% { stroke-dashoffset: 60; }
+      100% { stroke-dashoffset: 0; }
+    }
+    .dot-a { animation: pulseDot 2.6s ease-in-out infinite; }
+    .dot-b { animation: pulseDot 2.6s ease-in-out 0.65s infinite; }
+    .dot-c { animation: pulseDot 2.6s ease-in-out 1.3s infinite; }
+    .dot-d { animation: pulseDot 2.6s ease-in-out 1.95s infinite; }
+    .flow-rail { stroke-dasharray: 6 10; animation: scanBar 2.8s linear infinite; }
+  </style>
+
+  <g clip-path="url(#arsClip)">
+    <rect x="0" y="0" width="1200" height="320" rx="16" fill="url(#arsBg)"/>
+
+    <!-- Header Strip -->
+    <rect x="0" y="0" width="1200" height="46" fill="#0B1120"/>
+    <line x1="0" y1="46" x2="1200" y2="46" stroke="#1E293B" stroke-width="1"/>
+    <circle cx="28" cy="23" r="4" fill="#38BDF8"/>
+    <text x="44" y="27" class="mono" font-size="12.5" fill="#E2E8F0" letter-spacing="1">TECHNOLOGY_ARSENAL // VERIFIED_STACK</text>
+    <text x="1168" y="27" text-anchor="end" class="mono" font-size="11.5" fill="#64748B">4 CORE DOMAINS</text>
+
+    <!-- Connecting Animated Bus -->
+    <line x1="160" y1="74" x2="1040" y2="74" stroke="#1E293B" stroke-width="1.5"/>
+    <line class="flow-rail" x1="160" y1="74" x2="1040" y2="74" stroke="#38BDF8" stroke-width="1.5" stroke-opacity="0.7"/>
+
+    <!-- Card 1: Languages & Scripting -->
+    <rect x="30" y="88" width="268" height="202" rx="12" fill="#0B1324" stroke="#1E293B" stroke-width="1.2"/>
+    <rect x="30" y="88" width="268" height="4" rx="2" fill="url(#barBlue)"/>
+    <circle class="dot-a" cx="50" cy="114" r="4" fill="#38BDF8"/>
+    <text x="64" y="118" class="mono" font-size="12" fill="#38BDF8" font-weight="700">LANGUAGES &amp; SCRIPTING</text>
+    <line x1="48" y1="132" x2="280" y2="132" stroke="#1E293B" stroke-width="1"/>
+    <text x="48" y="158" class="sans" font-size="14" fill="#F1F5F9" font-weight="600">Python</text>
+    <text x="280" y="158" text-anchor="end" class="mono" font-size="11" fill="#64748B">Bots · Tools</text>
+    <text x="48" y="186" class="sans" font-size="14" fill="#F1F5F9" font-weight="600">PHP</text>
+    <text x="280" y="186" text-anchor="end" class="mono" font-size="11" fill="#64748B">Server · Web</text>
+    <text x="48" y="214" class="sans" font-size="14" fill="#F1F5F9" font-weight="600">JavaScript</text>
+    <text x="280" y="214" text-anchor="end" class="mono" font-size="11" fill="#64748B">Interactive UI</text>
+    <text x="48" y="242" class="sans" font-size="14" fill="#F1F5F9" font-weight="600">Bash / Shell</text>
+    <text x="280" y="242" text-anchor="end" class="mono" font-size="11" fill="#64748B">CLI · Scripts</text>
+    <text x="48" y="270" class="sans" font-size="14" fill="#F1F5F9" font-weight="600">HTML5 / CSS3</text>
+    <text x="280" y="270" text-anchor="end" class="mono" font-size="11" fill="#64748B">Markup · Layout</text>
+
+    <!-- Card 2: Web & Interface -->
+    <rect x="318" y="88" width="268" height="202" rx="12" fill="#0B1324" stroke="#1E293B" stroke-width="1.2"/>
+    <rect x="318" y="88" width="268" height="4" rx="2" fill="url(#barPurple)"/>
+    <circle class="dot-b" cx="338" cy="114" r="4" fill="#A855F7"/>
+    <text x="352" y="118" class="mono" font-size="12" fill="#C4B5FD" font-weight="700">WEB &amp; UI ENGINEERING</text>
+    <line x1="336" y1="132" x2="568" y2="132" stroke="#1E293B" stroke-width="1"/>
+    <text x="336" y="158" class="sans" font-size="14" fill="#F1F5F9" font-weight="600">Tailwind CSS</text>
+    <text x="568" y="158" text-anchor="end" class="mono" font-size="11" fill="#64748B">Design System</text>
+    <text x="336" y="186" class="sans" font-size="14" fill="#F1F5F9" font-weight="600">Single-File Web Apps</text>
+    <text x="568" y="186" text-anchor="end" class="mono" font-size="11" fill="#64748B">Code911</text>
+    <text x="336" y="214" class="sans" font-size="14" fill="#F1F5F9" font-weight="600">Dark Glassmorphism UI</text>
+    <text x="568" y="214" text-anchor="end" class="mono" font-size="11" fill="#64748B">Frontend</text>
+    <text x="336" y="242" class="sans" font-size="14" fill="#F1F5F9" font-weight="600">PHP Routing &amp; Hosting</text>
+    <text x="568" y="242" text-anchor="end" class="mono" font-size="11" fill="#64748B">Deploy</text>
+    <text x="336" y="270" class="sans" font-size="14" fill="#F1F5F9" font-weight="600">Responsive Layouts</text>
+    <text x="568" y="270" text-anchor="end" class="mono" font-size="11" fill="#64748B">Desktop/Mobile</text>
+
+    <!-- Card 3: Cybersecurity & Systems -->
+    <rect x="606" y="88" width="268" height="202" rx="12" fill="#0B1324" stroke="#1E293B" stroke-width="1.2"/>
+    <rect x="606" y="88" width="268" height="4" rx="2" fill="url(#barBlue)"/>
+    <circle class="dot-c" cx="626" cy="114" r="4" fill="#38BDF8"/>
+    <text x="640" y="118" class="mono" font-size="12" fill="#38BDF8" font-weight="700">SECURITY &amp; SYSTEMS</text>
+    <line x1="624" y1="132" x2="856" y2="132" stroke="#1E293B" stroke-width="1"/>
+    <text x="624" y="158" class="sans" font-size="14" fill="#F1F5F9" font-weight="600">Linux Environments</text>
+    <text x="856" y="158" text-anchor="end" class="mono" font-size="11" fill="#64748B">CLI · Shell</text>
+    <text x="624" y="186" class="sans" font-size="14" fill="#F1F5F9" font-weight="600">Cybersecurity Tooling</text>
+    <text x="856" y="186" text-anchor="end" class="mono" font-size="11" fill="#64748B">Utilities</text>
+    <text x="624" y="214" class="sans" font-size="14" fill="#F1F5F9" font-weight="600">Windows RDP Provisioning</text>
+    <text x="856" y="214" text-anchor="end" class="mono" font-size="11" fill="#64748B">PowerShell</text>
+    <text x="624" y="242" class="sans" font-size="14" fill="#F1F5F9" font-weight="600">Tailscale Mesh Tunnel</text>
+    <text x="856" y="242" text-anchor="end" class="mono" font-size="11" fill="#64748B">Networking</text>
+    <text x="624" y="270" class="sans" font-size="14" fill="#F1F5F9" font-weight="600">Git &amp; Version Control</text>
+    <text x="856" y="270" text-anchor="end" class="mono" font-size="11" fill="#64748B">Workflow</text>
+
+    <!-- Card 4: Automation & Bots -->
+    <rect x="894" y="88" width="276" height="202" rx="12" fill="#0B1324" stroke="#1E293B" stroke-width="1.2"/>
+    <rect x="894" y="88" width="276" height="4" rx="2" fill="url(#barPurple)"/>
+    <circle class="dot-d" cx="914" cy="114" r="4" fill="#A855F7"/>
+    <text x="928" y="118" class="mono" font-size="12" fill="#C4B5FD" font-weight="700">AUTOMATION &amp; BOTS</text>
+    <line x1="912" y1="132" x2="1152" y2="132" stroke="#1E293B" stroke-width="1"/>
+    <text x="912" y="158" class="sans" font-size="14" fill="#F1F5F9" font-weight="600">Telegram Bot Systems</text>
+    <text x="1152" y="158" text-anchor="end" class="mono" font-size="11" fill="#64748B">Automation</text>
+    <text x="912" y="186" class="sans" font-size="14" fill="#F1F5F9" font-weight="600">GitHub Actions CI/CD</text>
+    <text x="1152" y="186" text-anchor="end" class="mono" font-size="11" fill="#64748B">Runners</text>
+    <text x="912" y="214" class="sans" font-size="14" fill="#F1F5F9" font-weight="600">Task &amp; Workflow Scripts</text>
+    <text x="1152" y="214" text-anchor="end" class="mono" font-size="11" fill="#64748B">Python/Bash</text>
+    <text x="912" y="242" class="sans" font-size="14" fill="#F1F5F9" font-weight="600">Digital Delivery Flows</text>
+    <text x="1152" y="242" text-anchor="end" class="mono" font-size="11" fill="#64748B">Bot Commerce</text>
+    <text x="912" y="270" class="sans" font-size="14" fill="#F1F5F9" font-weight="600">Ephemeral Cloud Runners</text>
+    <text x="1152" y="270" text-anchor="end" class="mono" font-size="11" fill="#64748B">6h Sessions</text>
+  </g>
+
+  <rect x="1.5" y="1.5" width="1197" height="317" rx="16" stroke="url(#arsBorder)" stroke-width="1.5"/>
+</svg>

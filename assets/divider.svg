@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 24" width="1200" height="24" fill="none">
+  <defs>
+    <linearGradient id="railBase" x1="0" y1="12" x2="1200" y2="12" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0A0F1C" stop-opacity="0"/>
+      <stop offset="20%" stop-color="#1E293B" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#334155" stop-opacity="1"/>
+      <stop offset="80%" stop-color="#1E293B" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#0A0F1C" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="pulseBeam" x1="0" y1="0" x2="260" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0"/>
+      <stop offset="45%" stop-color="#38BDF8" stop-opacity="0.95"/>
+      <stop offset="65%" stop-color="#8B5CF6" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="railClip">
+      <rect x="60" y="10" width="1080" height="4" rx="2"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    @keyframes travel {
+      0% { transform: translateX(-280px); }
+      100% { transform: translateX(1220px); }
+    }
+    @keyframes nodePulse {
+      0%, 100% { opacity: 0.7; }
+      50% { opacity: 1; }
+    }
+    .beam { animation: travel 4.5s ease-in-out infinite; }
+    .center-node { animation: nodePulse 2.4s ease-in-out infinite; }
+  </style>
+
+  <line x1="60" y1="12" x2="1140" y2="12" stroke="url(#railBase)" stroke-width="1.5"/>
+  <g clip-path="url(#railClip)">
+    <rect class="beam" x="0" y="11" width="260" height="2" fill="url(#pulseBeam)"/>
+  </g>
+  <polygon class="center-node" points="600,5 607,12 600,19 593,12" fill="#0B1324" stroke="#38BDF8" stroke-width="1.4"/>
+  <circle cx="600" cy="12" r="2" fill="#A855F7"/>
+</svg>

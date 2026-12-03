@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" fill="none">
+  <defs>
+    <linearGradient id="termBg" x1="0" y1="0" x2="1200" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#050811"/>
+      <stop offset="100%" stop-color="#0A1020"/>
+    </linearGradient>
+    <linearGradient id="termBorder" x1="0" y1="0" x2="1200" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2563EB" stop-opacity="0.6"/>
+      <stop offset="50%" stop-color="#1E293B" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0.6"/>
+    </linearGradient>
+    <radialGradient id="termGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1050 70) scale(360 180)">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#050811" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="termClip">
+      <rect x="2" y="2" width="1196" height="416" rx="16"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .mono { font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+
+    @keyframes line1 { 0%, 2% { opacity: 0; transform: translateY(4px); } 5%, 94% { opacity: 1; transform: translateY(0); } 98%, 100% { opacity: 0; } }
+    @keyframes line2 { 0%, 10% { opacity: 0; transform: translateY(4px); } 13%, 94% { opacity: 1; transform: translateY(0); } 98%, 100% { opacity: 0; } }
+    @keyframes line3 { 0%, 22% { opacity: 0; transform: translateY(4px); } 25%, 94% { opacity: 1; transform: translateY(0); } 98%, 100% { opacity: 0; } }
+    @keyframes line4 { 0%, 34% { opacity: 0; transform: translateY(4px); } 37%, 94% { opacity: 1; transform: translateY(0); } 98%, 100% { opacity: 0; } }
+    @keyframes line5 { 0%, 48% { opacity: 0; transform: translateY(4px); } 51%, 94% { opacity: 1; transform: translateY(0); } 98%, 100% { opacity: 0; } }
+    @keyframes line6 { 0%, 62% { opacity: 0; transform: translateY(4px); } 65%, 94% { opacity: 1; transform: translateY(0); } 98%, 100% { opacity: 0; } }
+    @keyframes promptFinal { 0%, 74% { opacity: 0; } 77%, 94% { opacity: 1; } 98%, 100% { opacity: 0; } }
+    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+
+    .l1 { animation: line1 14s ease-out infinite; }
+    .l2 { animation: line2 14s ease-out infinite; }
+    .l3 { animation: line3 14s ease-out infinite; }
+    .l4 { animation: line4 14s ease-out infinite; }
+    .l5 { animation: line5 14s ease-out infinite; }
+    .l6 { animation: line6 14s ease-out infinite; }
+    .lf { animation: promptFinal 14s ease-out infinite; }
+    .cur { animation: blink 1s steps(1) infinite; }
+  </style>
+
+  <g clip-path="url(#termClip)">
+    <rect x="0" y="0" width="1200" height="420" rx="16" fill="url(#termBg)"/>
+    <rect x="0" y="0" width="1200" height="420" fill="url(#termGlow)"/>
+
+    <!-- Title Bar -->
+    <rect x="0" y="0" width="1200" height="46" fill="#0B1120"/>
+    <line x1="0" y1="46" x2="1200" y2="46" stroke="#1E293B" stroke-width="1"/>
+    <circle cx="30" cy="23" r="5.5" fill="#EF4444" fill-opacity="0.85"/>
+    <circle cx="50" cy="23" r="5.5" fill="#F59E0B" fill-opacity="0.85"/>
+    <circle cx="70" cy="23" r="5.5" fill="#10B981" fill-opacity="0.85"/>
+    <text x="600" y="27" text-anchor="middle" class="mono" font-size="13" fill="#94A3B8">alexavik@cyberlab: ~/identity — zsh</text>
+    <text x="1156" y="27" text-anchor="end" class="mono" font-size="11.5" fill="#38BDF8">SESSION ACTIVE</text>
+
+    <!-- Line 1: whoami -->
+    <g class="l1">
+      <text x="36" y="88" class="mono" font-size="15" fill="#10B981">alexavik@dev</text>
+      <text x="150" y="88" class="mono" font-size="15" fill="#64748B">:</text>
+      <text x="160" y="88" class="mono" font-size="15" fill="#38BDF8">~</text>
+      <text x="174" y="88" class="mono" font-size="15" fill="#94A3B8">$</text>
+      <text x="194" y="88" class="mono" font-size="15" fill="#F8FAFC">whoami</text>
+      <text x="52" y="114" class="mono" font-size="14.5" fill="#BAE6FD">» Avik Maji (@alexavik) — Cybersecurity Enthusiast &amp; Developer</text>
+    </g>
+
+    <!-- Line 2: current_focus -->
+    <g class="l2">
+      <text x="36" y="150" class="mono" font-size="15" fill="#10B981">alexavik@dev</text>
+      <text x="150" y="150" class="mono" font-size="15" fill="#64748B">:</text>
+      <text x="160" y="150" class="mono" font-size="15" fill="#38BDF8">~</text>
+      <text x="174" y="150" class="mono" font-size="15" fill="#94A3B8">$</text>
+      <text x="194" y="150" class="mono" font-size="15" fill="#F8FAFC">cat mission.txt</text>
+      <text x="52" y="176" class="mono" font-size="14.5" fill="#C4B5FD">» "Trying to turn ideas into tools." — Practical utilities, bots &amp; web apps.</text>
+    </g>
+
+    <!-- Line 3: domains -->
+    <g class="l3">
+      <text x="36" y="212" class="mono" font-size="15" fill="#10B981">alexavik@dev</text>
+      <text x="150" y="212" class="mono" font-size="15" fill="#64748B">:</text>
+      <text x="160" y="212" class="mono" font-size="15" fill="#38BDF8">~</text>
+      <text x="174" y="212" class="mono" font-size="15" fill="#94A3B8">$</text>
+      <text x="194" y="212" class="mono" font-size="15" fill="#F8FAFC">ls ./interests</text>
+      <text x="52" y="238" class="mono" font-size="14.5" fill="#38BDF8">» cybersecurity-tools/   python-automation/   telegram-bots/   web-studios/</text>
+    </g>
+
+    <!-- Line 4: stack -->
+    <g class="l4">
+      <text x="36" y="274" class="mono" font-size="15" fill="#10B981">alexavik@dev</text>
+      <text x="150" y="274" class="mono" font-size="15" fill="#64748B">:</text>
+      <text x="160" y="274" class="mono" font-size="15" fill="#38BDF8">~</text>
+      <text x="174" y="274" class="mono" font-size="15" fill="#94A3B8">$</text>
+      <text x="194" y="274" class="mono" font-size="15" fill="#F8FAFC">cat ./arsenal.env</text>
+      <text x="52" y="300" class="mono" font-size="14.5" fill="#E2E8F0">» STACK="Python | HTML/CSS/JS | Tailwind | PHP | Bash | Linux | GitHub Actions"</text>
+    </g>
+
+    <!-- Line 5: endpoints -->
+    <g class="l5">
+      <text x="36" y="336" class="mono" font-size="15" fill="#10B981">alexavik@dev</text>
+      <text x="150" y="336" class="mono" font-size="15" fill="#64748B">:</text>
+      <text x="160" y="336" class="mono" font-size="15" fill="#38BDF8">~</text>
+      <text x="174" y="336" class="mono" font-size="15" fill="#94A3B8">$</text>
+      <text x="194" y="336" class="mono" font-size="15" fill="#F8FAFC">echo "$WEB_HUB  |  $IDE_STUDIO"</text>
+      <text x="52" y="362" class="mono" font-size="14.5" fill="#60A5FA">» https://avikmaji.xo.je  |  https://code911.xo.je</text>
+    </g>
+
+    <!-- Line 6: active prompt + cursor -->
+    <g class="l6">
+      <text x="36" y="396" class="mono" font-size="15" fill="#10B981">alexavik@dev</text>
+      <text x="150" y="396" class="mono" font-size="15" fill="#64748B">:</text>
+      <text x="160" y="396" class="mono" font-size="15" fill="#38BDF8">~</text>
+      <text x="174" y="396" class="mono" font-size="15" fill="#94A3B8">$</text>
+      <text x="194" y="396" class="mono" font-size="15" fill="#94A3B8">status: ready — building tools that solve real problems.</text>
+    </g>
+
+    <g class="lf">
+      <rect class="cur" x="720" y="381" width="9" height="19" rx="1.5" fill="#38BDF8"/>
+    </g>
+  </g>
+
+  <rect x="1.5" y="1.5" width="1197" height="417" rx="16" stroke="url(#termBorder)" stroke-width="1.5"/>
+</svg>
