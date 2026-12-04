@@ -83,7 +83,7 @@
 
 <!-- PROJECTS:START -->
 
-### Public GitHub Repositories (4)
+### Public GitHub Repositories (3)
 
 <table width="100%">
   <tr>
@@ -109,13 +109,6 @@
       <p>Secret Detection &amp; Repository Security Platform — pattern-based scanning, with optional AI assistance</p>
       <p><code>Python</code> <code>TypeScript</code> <code>Dockerfile</code> <code>CSS</code> <code>JavaScript</code> <code>ai-security</code></p>
       <p><a href="https://github.com/alexavik/SecretGuard"><strong>View Repository →</strong></a></p>
-    </td>
-    <td width="50%" valign="top">
-      <h3><a href="https://github.com/alexavik/Rdp">Windows RDP via GitHub Actions (experimental)</a></h3>
-      <p><sub><strong>CATEGORY:</strong> Automation / Cloud Infrastructure &nbsp;|&nbsp; <strong>STATUS:</strong> Public Repo</sub></p>
-      <p>Ephemeral Windows Remote Desktop runner built on GitHub Actions — 6-hour maximum per job, needs your own Tailscale auth key. Experimental / learning use only, not a free VPS.</p>
-      <p><code>GitHub Actions</code> <code>PowerShell</code> <code>Tailscale</code> <code>Windows RDP</code></p>
-      <p><a href="https://github.com/alexavik/Rdp"><strong>View Repository →</strong></a></p>
     </td>
   </tr>
 </table>
