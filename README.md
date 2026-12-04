@@ -1,7 +1,6 @@
 <!-- =========================================================================
      AVIK MAJI (@alexavik) — GITHUB DEVELOPER PROFILE
-     Built with pure GitHub-compatible Markdown, HTML, custom animated SVGs,
-     and automated GitHub Actions telemetry.
+     Built with pure GitHub-compatible Markdown, HTML, custom animated SVGs.
 ========================================================================= -->
 
 <div align="center">
@@ -32,14 +31,14 @@
   <img src="https://img.shields.io/badge/Telegram-@Avik911-0B1324?style=for-the-badge&logo=telegram&logoColor=38BDF8&labelColor=050811" alt="Telegram: @Avik911" />
 </a>
 <a href="https://instagram.com/avik_911">
-  <img src="https://img.shields.io/badge/Instagram-@avik__911-0B1324?style=for-the-badge&logo=instagram&logoColor=A855F7&labelColor=050811" alt="Instagram: @avik_911" />
+  <img src="https://img.shields.io/badge/Instagram-@avik_911-0B1324?style=for-the-badge&logo=instagram&logoColor=A855F7&labelColor=050811" alt="Instagram: @avik_911" />
 </a>
 
 <br /><br />
 
 <p>
-  <strong>Avik Maji</strong> — Builder, developer, and cybersecurity enthusiast focused on turning practical ideas into working tools.<br />
-  Working across <strong>Python automation</strong>, <strong>Telegram bot systems</strong>, <strong>modern web interfaces</strong>, and <strong>Linux scripting</strong>.
+  <strong>Avik Maji</strong> — Class 11 Science student from Bankura, West Bengal. Builder, developer, and cybersecurity enthusiast focused on turning practical ideas into working tools.<br />
+  Working across <strong>Python automation</strong>, <strong>Telegram bot systems</strong>, <strong>modern web interfaces</strong>, and <strong>Linux scripting</strong>. Projects below are early-stage and in active development.
 </p>
 
 </div>
@@ -54,10 +53,10 @@
 
 <img src="./assets/divider.svg" width="100%" alt="" />
 
-## `02` // Live Telemetry &amp; Contribution Grid
+## `02` // GitHub Activity &amp; Contribution Grid
 
 <div align="center">
-  <img src="./assets/dashboard.svg" width="100%" alt="GitHub Telemetry Dashboard for @alexavik" />
+  <img src="./assets/dashboard.svg" width="100%" alt="GitHub Activity Dashboard for @alexavik" />
 </div>
 
 <br />
@@ -91,14 +90,14 @@
     <td width="50%" valign="top">
       <h3><a href="https://github.com/alexavik/NetSentry">NetSentry</a></h3>
       <p><sub><strong>CATEGORY:</strong> Cybersecurity / Network Defense &nbsp;|&nbsp; <strong>STATUS:</strong> Public Repo</sub></p>
-      <p>AI-Assisted Network Monitoring, Visibility &amp; Defensive Threat Detection Platform</p>
-      <p><code>Python</code> <code>TypeScript</code> <code>CSS</code> <code>HTML</code> <code>cybersecurity</code> <code>fastapi</code></p>
+      <p>Network Monitoring, Visibility &amp; Defensive Threat Detection Platform — rule-based detection, with optional AI assistance (bring your own API key)</p>
+      <p><code>Python</code> <code>TypeScript</code> <code>CSS</code> <code>HTML</code> <code>cybersecurity</code> <code>starlette</code></p>
       <p><a href="https://github.com/alexavik/NetSentry"><strong>View Repository →</strong></a></p>
     </td>
     <td width="50%" valign="top">
       <h3><a href="https://github.com/alexavik/PhishLens">PhishLens</a></h3>
       <p><sub><strong>CATEGORY:</strong> Cybersecurity / Threat Intelligence &nbsp;|&nbsp; <strong>STATUS:</strong> Public Repo</sub></p>
-      <p>AI-Powered Phishing Detection &amp; Website Threat Intelligence Platform</p>
+      <p>Phishing Detection &amp; Website Threat Intelligence Platform — rule-based checks and threat-intel lookups, with optional AI assistance</p>
       <p><code>Python</code> <code>TypeScript</code> <code>CSS</code> <code>JavaScript</code> <code>HTML</code> <code>ai-security</code></p>
       <p><a href="https://github.com/alexavik/PhishLens"><strong>View Repository →</strong></a></p>
     </td>
@@ -107,19 +106,21 @@
     <td width="50%" valign="top">
       <h3><a href="https://github.com/alexavik/SecretGuard">SecretGuard</a></h3>
       <p><sub><strong>CATEGORY:</strong> Cybersecurity / DevSecOps &nbsp;|&nbsp; <strong>STATUS:</strong> Public Repo</sub></p>
-      <p>AI-Powered Secret Detection &amp; Repository Security Platform</p>
+      <p>Secret Detection &amp; Repository Security Platform — pattern-based scanning, with optional AI assistance</p>
       <p><code>Python</code> <code>TypeScript</code> <code>Dockerfile</code> <code>CSS</code> <code>JavaScript</code> <code>ai-security</code></p>
       <p><a href="https://github.com/alexavik/SecretGuard"><strong>View Repository →</strong></a></p>
     </td>
     <td width="50%" valign="top">
-      <h3><a href="https://github.com/alexavik/Rdp">Free Windows RDP (GitHub Actions)</a></h3>
+      <h3><a href="https://github.com/alexavik/Rdp">Windows RDP via GitHub Actions (experimental)</a></h3>
       <p><sub><strong>CATEGORY:</strong> Automation / Cloud Infrastructure &nbsp;|&nbsp; <strong>STATUS:</strong> Public Repo</sub></p>
-      <p>Automated ephemeral Windows Remote Desktop runner built on GitHub Actions (6-hour session window). Dynamically generates randomized user credentials, configures firewall rules, and connects via Tailscale.</p>
+      <p>Ephemeral Windows Remote Desktop runner built on GitHub Actions — 6-hour maximum per job, needs your own Tailscale auth key. Experimental / learning use only, not a free VPS.</p>
       <p><code>GitHub Actions</code> <code>PowerShell</code> <code>Tailscale</code> <code>Windows RDP</code></p>
       <p><a href="https://github.com/alexavik/Rdp"><strong>View Repository →</strong></a></p>
     </td>
   </tr>
 </table>
+
+<p><sub>Note: NetSentry, PhishLens and SecretGuard are early-stage projects in active development. AI features are optional and need your own API key.</sub></p>
 
 ### Web Platforms &amp; Bot Systems
 
@@ -128,7 +129,7 @@
     <td width="50%" valign="top">
       <h3><a href="https://code911.xo.je">Code911.xo.je — AVIK IDE Studio</a></h3>
       <p><sub><strong>CATEGORY:</strong> Web Application / Developer Utility &nbsp;|&nbsp; <strong>STATUS:</strong> Live</sub></p>
-      <p>Browser-based multi-language developer studio supporting C, C++, Python, and Java with a dark glassmorphism workspace, split-pane layout, command palette, code formatting, and integrated AI assistant.</p>
+      <p>Browser-based multi-language developer studio supporting C, C++, Python, and Java with a dark glassmorphism workspace, split-pane layout, command palette, code formatting, and an Ask AI button.</p>
       <p><code>HTML5</code> <code>CSS3</code> <code>Tailwind CSS</code> <code>JavaScript</code> <code>PHP</code></p>
       <p><a href="https://code911.xo.je"><strong>Explore Live Studio →</strong></a></p>
     </td>
@@ -143,7 +144,7 @@
   <tr>
     <td width="50%" valign="top">
       <h3><a href="https://t.me/coursevault911_bot">Telegram Course Selling Bot</a></h3>
-      <p><sub><strong>CATEGORY:</strong> Telegram Bots / Python Automation &nbsp;|&nbsp; <strong>STATUS:</strong> Live Bot / Private Repo</sub></p>
+      <p><sub><strong>CATEGORY:</strong> Telegram Bots / Python Automation &nbsp;|&nbsp; <strong>STATUS:</strong> Telegram Bot / Private Repo</sub></p>
       <p>Automated Telegram bot engineered to streamline digital course browsing, structured order handling, and automated delivery directly inside Telegram.</p>
       <p><code>Python</code> <code>Telegram Bot API</code> <code>Automation</code></p>
       <p><a href="https://t.me/coursevault911_bot"><strong>Open Bot on Telegram →</strong></a></p>
@@ -159,7 +160,7 @@
 ## `04` // Technology Arsenal
 
 <div align="center">
-  <img src="./assets/arsenal.svg" width="100%" alt="Verified Technology Arsenal — Avik Maji" />
+  <img src="./assets/arsenal.svg" width="100%" alt="Technology Arsenal — Avik Maji" />
 </div>
 
 <br />
