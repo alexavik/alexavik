@@ -126,9 +126,9 @@
       </p>
     </td>
     <td width="50%" valign="top">
-      <h3><a href="https://t.me/Avik911">Telegram Course Selling Bot</a></h3>
+      <h3><a href="https://t.me/coursevault911_bot">Telegram Course Selling Bot</a></h3>
       <p>
-        <sub><strong>CATEGORY:</strong> Telegram Bots / Python Automation &nbsp;|&nbsp; <strong>STATUS:</strong> Private Build</sub>
+        <sub><strong>CATEGORY:</strong> Telegram Bots / Python Automation &nbsp;|&nbsp; <strong>STATUS:</strong> Live Bot / Private Repo</sub>
       </p>
       <p>
         Automated Telegram bot engineered to streamline digital course browsing, structured order handling, and automated delivery directly inside Telegram.
@@ -137,7 +137,7 @@
         <code>Python</code> <code>Telegram Bot API</code> <code>Automation</code>
       </p>
       <p>
-        <a href="https://t.me/Avik911"><strong>Contact on Telegram →</strong></a>
+        <a href="https://t.me/coursevault911_bot"><strong>Open Bot on Telegram →</strong></a>
       </p>
     </td>
   </tr>
