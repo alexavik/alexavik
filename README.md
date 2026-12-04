@@ -82,72 +82,77 @@
 
 ## `03` // Project Universe
 
+<!-- PROJECTS:START -->
+
+### Public GitHub Repositories (4)
+
+<table width="100%">
+  <tr>
+    <td width="50%" valign="top">
+      <h3><a href="https://github.com/alexavik/NetSentry">NetSentry</a></h3>
+      <p><sub><strong>CATEGORY:</strong> Cybersecurity / Network Defense &nbsp;|&nbsp; <strong>STATUS:</strong> Public Repo</sub></p>
+      <p>AI-Assisted Network Monitoring, Visibility &amp; Defensive Threat Detection Platform</p>
+      <p><code>Python</code> <code>TypeScript</code> <code>CSS</code> <code>HTML</code> <code>cybersecurity</code> <code>fastapi</code></p>
+      <p><a href="https://github.com/alexavik/NetSentry"><strong>View Repository →</strong></a></p>
+    </td>
+    <td width="50%" valign="top">
+      <h3><a href="https://github.com/alexavik/PhishLens">PhishLens</a></h3>
+      <p><sub><strong>CATEGORY:</strong> Cybersecurity / Threat Intelligence &nbsp;|&nbsp; <strong>STATUS:</strong> Public Repo</sub></p>
+      <p>AI-Powered Phishing Detection &amp; Website Threat Intelligence Platform</p>
+      <p><code>Python</code> <code>TypeScript</code> <code>CSS</code> <code>JavaScript</code> <code>HTML</code> <code>ai-security</code></p>
+      <p><a href="https://github.com/alexavik/PhishLens"><strong>View Repository →</strong></a></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3><a href="https://github.com/alexavik/SecretGuard">SecretGuard</a></h3>
+      <p><sub><strong>CATEGORY:</strong> Cybersecurity / DevSecOps &nbsp;|&nbsp; <strong>STATUS:</strong> Public Repo</sub></p>
+      <p>AI-Powered Secret Detection &amp; Repository Security Platform</p>
+      <p><code>Python</code> <code>TypeScript</code> <code>Dockerfile</code> <code>CSS</code> <code>JavaScript</code> <code>ai-security</code></p>
+      <p><a href="https://github.com/alexavik/SecretGuard"><strong>View Repository →</strong></a></p>
+    </td>
+    <td width="50%" valign="top">
+      <h3><a href="https://github.com/alexavik/Rdp">Free Windows RDP (GitHub Actions)</a></h3>
+      <p><sub><strong>CATEGORY:</strong> Automation / Cloud Infrastructure &nbsp;|&nbsp; <strong>STATUS:</strong> Public Repo</sub></p>
+      <p>Automated ephemeral Windows Remote Desktop runner built on GitHub Actions (6-hour session window). Dynamically generates randomized user credentials, configures firewall rules, and connects via Tailscale.</p>
+      <p><code>GitHub Actions</code> <code>PowerShell</code> <code>Tailscale</code> <code>Windows RDP</code></p>
+      <p><a href="https://github.com/alexavik/Rdp"><strong>View Repository →</strong></a></p>
+    </td>
+  </tr>
+</table>
+
+### Web Platforms &amp; Bot Systems
+
 <table width="100%">
   <tr>
     <td width="50%" valign="top">
       <h3><a href="https://code911.xo.je">Code911.xo.je — AVIK IDE Studio</a></h3>
-      <p>
-        <sub><strong>CATEGORY:</strong> Web Application / Developer Utility &nbsp;|&nbsp; <strong>STATUS:</strong> Live</sub>
-      </p>
-      <p>
-        Browser-based multi-language developer studio supporting <strong>C, C++, Python, and Java</strong> with a dark glassmorphism workspace, split-pane layout, command palette, code formatting, and integrated AI assistant.
-      </p>
-      <p>
-        <code>HTML5</code> <code>CSS3</code> <code>Tailwind CSS</code> <code>JavaScript</code> <code>PHP</code>
-      </p>
-      <p>
-        <a href="https://code911.xo.je"><strong>Explore Live Studio →</strong></a>
-      </p>
+      <p><sub><strong>CATEGORY:</strong> Web Application / Developer Utility &nbsp;|&nbsp; <strong>STATUS:</strong> Live</sub></p>
+      <p>Browser-based multi-language developer studio supporting C, C++, Python, and Java with a dark glassmorphism workspace, split-pane layout, command palette, code formatting, and integrated AI assistant.</p>
+      <p><code>HTML5</code> <code>CSS3</code> <code>Tailwind CSS</code> <code>JavaScript</code> <code>PHP</code></p>
+      <p><a href="https://code911.xo.je"><strong>Explore Live Studio →</strong></a></p>
     </td>
     <td width="50%" valign="top">
       <h3><a href="https://avikmaji.xo.je">avikmaji.xo.je — Personal Web Hub</a></h3>
-      <p>
-        <sub><strong>CATEGORY:</strong> Web Platform / Portfolio &nbsp;|&nbsp; <strong>STATUS:</strong> Live</sub>
-      </p>
-      <p>
-        Personal developer hub and web showcase serving as the central gateway to ongoing tools, web experiments, and direct contact channels.
-      </p>
-      <p>
-        <code>HTML5</code> <code>CSS3</code> <code>JavaScript</code> <code>PHP</code>
-      </p>
-      <p>
-        <a href="https://avikmaji.xo.je"><strong>Visit Website →</strong></a>
-      </p>
+      <p><sub><strong>CATEGORY:</strong> Web Platform / Portfolio &nbsp;|&nbsp; <strong>STATUS:</strong> Live</sub></p>
+      <p>Personal developer hub and web showcase serving as the central gateway to ongoing tools, web experiments, and direct contact channels.</p>
+      <p><code>HTML5</code> <code>CSS3</code> <code>JavaScript</code> <code>PHP</code></p>
+      <p><a href="https://avikmaji.xo.je"><strong>Visit Website →</strong></a></p>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <h3><a href="https://github.com/alexavik/Rdp">Free Windows RDP (GitHub Actions)</a></h3>
-      <p>
-        <sub><strong>CATEGORY:</strong> Automation / Cloud Infrastructure &nbsp;|&nbsp; <strong>STATUS:</strong> Public Repo</sub>
-      </p>
-      <p>
-        Automated ephemeral Windows Remote Desktop runner built on <strong>GitHub Actions</strong> (6-hour session window). Dynamically generates randomized user credentials, configures firewall rules, and connects via <strong>Tailscale</strong>.
-      </p>
-      <p>
-        <code>GitHub Actions</code> <code>PowerShell</code> <code>Tailscale</code> <code>Windows RDP</code>
-      </p>
-      <p>
-        <a href="https://github.com/alexavik/Rdp"><strong>View Repository →</strong></a>
-      </p>
-    </td>
-    <td width="50%" valign="top">
       <h3><a href="https://t.me/coursevault911_bot">Telegram Course Selling Bot</a></h3>
-      <p>
-        <sub><strong>CATEGORY:</strong> Telegram Bots / Python Automation &nbsp;|&nbsp; <strong>STATUS:</strong> Live Bot / Private Repo</sub>
-      </p>
-      <p>
-        Automated Telegram bot engineered to streamline digital course browsing, structured order handling, and automated delivery directly inside Telegram.
-      </p>
-      <p>
-        <code>Python</code> <code>Telegram Bot API</code> <code>Automation</code>
-      </p>
-      <p>
-        <a href="https://t.me/coursevault911_bot"><strong>Open Bot on Telegram →</strong></a>
-      </p>
+      <p><sub><strong>CATEGORY:</strong> Telegram Bots / Python Automation &nbsp;|&nbsp; <strong>STATUS:</strong> Live Bot / Private Repo</sub></p>
+      <p>Automated Telegram bot engineered to streamline digital course browsing, structured order handling, and automated delivery directly inside Telegram.</p>
+      <p><code>Python</code> <code>Telegram Bot API</code> <code>Automation</code></p>
+      <p><a href="https://t.me/coursevault911_bot"><strong>Open Bot on Telegram →</strong></a></p>
     </td>
+    <td width="50%" valign="top"></td>
   </tr>
 </table>
+
+<!-- PROJECTS:END -->
 
 <img src="./assets/divider.svg" width="100%" alt="" />
 

@@ -1,21 +1,24 @@
-name: Update Developer Telemetry Dashboard
+name: Sync Profile Telemetry & Project Universe
 
 on:
   schedule:
-    - cron: "0 1 * * *"
+    - cron: "0 */6 * * *"
   workflow_dispatch:
+  repository_dispatch:
+    types: [sync-profile]
   push:
     branches:
       - main
     paths:
       - ".github/scripts/update_dashboard.py"
+      - ".github/featured-projects.json"
       - ".github/workflows/dashboard.yml"
 
 permissions:
   contents: write
 
 jobs:
-  update-dashboard:
+  sync-profile:
     runs-on: ubuntu-latest
     timeout-minutes: 5
 
@@ -28,14 +31,14 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Generate live telemetry dashboard SVG
+      - name: Sync telemetry SVGs and Project Universe
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_USERNAME: ${{ github.repository_owner }}
         run: python3 .github/scripts/update_dashboard.py
 
-      - name: Commit updated dashboard SVG
+      - name: Commit updated profile assets and README
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
-          commit_message: "chore: refresh live GitHub telemetry and heatmap"
-          file_pattern: "assets/dashboard.svg assets/heatmap.svg"
+          commit_message: "chore: sync Project Universe and live GitHub telemetry"
+          file_pattern: "README.md assets/dashboard.svg assets/heatmap.svg"

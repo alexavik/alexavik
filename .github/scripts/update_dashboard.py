@@ -10,6 +10,7 @@ import datetime as dt
 import html
 import json
 import os
+import re
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -18,6 +19,8 @@ USERNAME = os.environ.get("GITHUB_USERNAME", "alexavik")
 ROOT_DIR = Path(__file__).resolve().parents[2]
 OUTPUT_PATH = ROOT_DIR / "assets" / "dashboard.svg"
 HEATMAP_PATH = ROOT_DIR / "assets" / "heatmap.svg"
+README_PATH = ROOT_DIR / "README.md"
+PROJECTS_CONFIG_PATH = ROOT_DIR / ".github" / "featured-projects.json"
 
 GRAPHQL_QUERY = """
 query($login: String!) {
@@ -29,13 +32,25 @@ query($login: String!) {
     createdAt
     followers { totalCount }
     following { totalCount }
-    repositories(first: 100, ownerAffiliations: OWNER, privacy: PUBLIC) {
+    repositories(first: 50, ownerAffiliations: OWNER, privacy: PUBLIC, orderBy: {field: PUSHED_AT, direction: DESC}) {
       totalCount
       nodes {
         name
+        description
+        url
+        homepageUrl
+        isFork
+        isArchived
         stargazerCount
         forkCount
+        pushedAt
         primaryLanguage { name color }
+        languages(first: 5, orderBy: {field: SIZE, direction: DESC}) {
+          nodes { name }
+        }
+        repositoryTopics(first: 6) {
+          nodes { topic { name } }
+        }
       }
     }
     contributionsCollection {
@@ -84,7 +99,9 @@ def fetch_rest_fallback(username: str) -> dict:
     """Fallback to public GitHub REST API when no token is present."""
     headers = {"User-Agent": f"{username}-profile-dashboard"}
     user_req = urllib.request.Request(f"https://api.github.com/users/{username}", headers=headers)
-    repos_req = urllib.request.Request(f"https://api.github.com/users/{username}/repos?per_page=100", headers=headers)
+    repos_req = urllib.request.Request(
+        f"https://api.github.com/users/{username}/repos?sort=pushed&per_page=50", headers=headers
+    )
 
     with urllib.request.urlopen(user_req, timeout=20) as resp:
         user = json.loads(resp.read().decode("utf-8"))
@@ -104,9 +121,17 @@ def fetch_rest_fallback(username: str) -> dict:
             "nodes": [
                 {
                     "name": r.get("name", ""),
+                    "description": r.get("description") or "",
+                    "url": r.get("html_url") or f"https://github.com/{username}/{r.get('name', '')}",
+                    "homepageUrl": r.get("homepage") or "",
+                    "isFork": bool(r.get("fork")),
+                    "isArchived": bool(r.get("archived")),
                     "stargazerCount": r.get("stargazers_count", 0),
                     "forkCount": r.get("forks_count", 0),
+                    "pushedAt": r.get("pushed_at") or "",
                     "primaryLanguage": {"name": r["language"], "color": "#38BDF8"} if r.get("language") else None,
+                    "languages": {"nodes": [{"name": r["language"]}] if r.get("language") else []},
+                    "repositoryTopics": {"nodes": [{"topic": {"name": t}} for t in (r.get("topics") or [])[:6]]},
                 }
                 for r in repos
             ],
@@ -350,6 +375,132 @@ def render_heatmap_svg(data: dict) -> str:
 """
 
 
+def infer_category(name: str, desc: str, topics: list[str], primary_lang: str) -> str:
+    """Infer a concise engineering category from repository metadata."""
+    haystack = " ".join([name, desc, *topics]).lower()
+    if any(k in haystack for k in ("security", "phishing", "secret", "threat", "cyber", "recon", "vuln", "sentry")):
+        return "Cybersecurity / Security Tooling"
+    if any(k in haystack for k in ("telegram", "bot")):
+        return "Telegram Bots / Automation"
+    if any(k in haystack for k in ("rdp", "workflow", "action", "docker", "automation", "cli")):
+        return "Automation / Infrastructure"
+    if any(k in haystack for k in ("web", "react", "next", "html", "tailwind", "php", "studio")):
+        return "Web Application"
+    if primary_lang:
+        return f"{primary_lang} Development"
+    return "Public Repository"
+
+
+def format_card_cell(card: dict) -> str:
+    """Render a single <td> project card in GitHub-compatible HTML."""
+    title = html.escape(card["title"])
+    url = html.escape(card["url"], quote=True)
+    category = html.escape(card["category"])
+    status = html.escape(card["status"])
+    desc = html.escape(card["description"])
+    cta = html.escape(card.get("cta", "View Repository →"))
+    stack_tags = " ".join(f"<code>{html.escape(s)}</code>" for s in card.get("stack", [])[:6])
+    return (
+        '    <td width="50%" valign="top">\n'
+        f'      <h3><a href="{url}">{title}</a></h3>\n'
+        f'      <p><sub><strong>CATEGORY:</strong> {category} &nbsp;|&nbsp; <strong>STATUS:</strong> {status}</sub></p>\n'
+        f'      <p>{desc}</p>\n'
+        f'      <p>{stack_tags}</p>\n'
+        f'      <p><a href="{url}"><strong>{cta}</strong></a></p>\n'
+        "    </td>"
+    )
+
+
+def render_table(cards: list[dict]) -> str:
+    """Render a responsive 2-column HTML table from a list of project cards."""
+    if not cards:
+        return ""
+    rows = []
+    for i in range(0, len(cards), 2):
+        left = format_card_cell(cards[i])
+        right = format_card_cell(cards[i + 1]) if i + 1 < len(cards) else '    <td width="50%" valign="top"></td>'
+        rows.append(f"  <tr>\n{left}\n{right}\n  </tr>")
+    return '<table width="100%">\n' + "\n".join(rows) + "\n</table>"
+
+
+def render_project_universe(data: dict, username: str) -> str:
+    """Build the Project Universe HTML from live GitHub repos + featured-projects.json."""
+    config = {"repo_overrides": {}, "custom_projects": []}
+    if PROJECTS_CONFIG_PATH.exists():
+        config = json.loads(PROJECTS_CONFIG_PATH.read_text(encoding="utf-8"))
+
+    overrides = config.get("repo_overrides", {})
+    custom_projects = config.get("custom_projects", [])
+
+    repo_cards: list[dict] = []
+    nodes = data.get("repositories", {}).get("nodes") or []
+    for node in nodes:
+        name = node.get("name", "")
+        if not name or name.lower() == username.lower() or node.get("isFork") or node.get("isArchived"):
+            continue
+
+        ov = overrides.get(name, {})
+        raw_desc = (node.get("description") or "").strip()
+        desc = ov.get("description") or raw_desc or f"Public repository by @{username}."
+        if ov.get("highlights") and ov["highlights"].lower() not in desc.lower():
+            desc = f"{desc} — {ov['highlights']}"
+
+        langs = [l["name"] for l in (node.get("languages", {}).get("nodes") or []) if l.get("name")]
+        primary = (node.get("primaryLanguage") or {}).get("name") or ""
+        topics = [t["topic"]["name"] for t in (node.get("repositoryTopics", {}).get("nodes") or []) if t.get("topic")]
+
+        if ov.get("stack"):
+            stack = ov["stack"]
+        else:
+            stack = list(dict.fromkeys(langs + [t for t in topics if t.lower() not in {l.lower() for l in langs}]))[:6]
+            if not stack:
+                stack = ["GitHub"]
+
+        stars = int(node.get("stargazerCount", 0))
+        forks = int(node.get("forkCount", 0))
+        status_parts = ["Public Repo"]
+        if stars > 0:
+            status_parts.append(f"★ {stars}")
+        if forks > 0:
+            status_parts.append(f"⑂ {forks}")
+
+        repo_cards.append(
+            {
+                "title": ov.get("title") or name,
+                "url": node.get("url") or f"https://github.com/{username}/{name}",
+                "category": ov.get("category") or infer_category(name, desc, topics, primary),
+                "status": " · ".join(status_parts),
+                "description": desc,
+                "stack": stack,
+                "cta": "View Repository →",
+            }
+        )
+
+    parts = []
+    if repo_cards:
+        parts.append(f"### Public GitHub Repositories ({len(repo_cards)})\n\n" + render_table(repo_cards))
+    if custom_projects:
+        parts.append("### Web Platforms &amp; Bot Systems\n\n" + render_table(custom_projects))
+    return "\n\n".join(parts)
+
+
+def update_readme_projects(data: dict, username: str) -> bool:
+    """Replace the <!-- PROJECTS:START --> ... <!-- PROJECTS:END --> block in README.md."""
+    if not README_PATH.exists():
+        return False
+    readme = README_PATH.read_text(encoding="utf-8")
+    pattern = re.compile(r"<!-- PROJECTS:START -->.*?<!-- PROJECTS:END -->", re.DOTALL)
+    if not pattern.search(readme):
+        return False
+    generated = render_project_universe(data, username)
+    replacement = f"<!-- PROJECTS:START -->\n\n{generated}\n\n<!-- PROJECTS:END -->"
+    updated = pattern.sub(replacement, readme, count=1)
+    if updated != readme:
+        README_PATH.write_text(updated, encoding="utf-8")
+        return True
+    return False
+
+
 def main() -> None:
     token = os.environ.get("GITHUB_TOKEN", "").strip()
     data = fetch_graphql(USERNAME, token) if token else None
@@ -359,7 +510,8 @@ def main() -> None:
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT_PATH.write_text(render_svg(data), encoding="utf-8")
     HEATMAP_PATH.write_text(render_heatmap_svg(data), encoding="utf-8")
-    print(f"Updated {OUTPUT_PATH} and {HEATMAP_PATH} for @{USERNAME}")
+    readme_changed = update_readme_projects(data, USERNAME)
+    print(f"Updated {OUTPUT_PATH}, {HEATMAP_PATH}, README projects={readme_changed} for @{USERNAME}")
 
 
 if __name__ == "__main__":

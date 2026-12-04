@@ -1,0 +1,48 @@
+{
+  "repo_overrides": {
+    "NetSentry": {
+      "category": "Cybersecurity / Network Defense"
+    },
+    "PhishLens": {
+      "category": "Cybersecurity / Threat Intelligence"
+    },
+    "SecretGuard": {
+      "category": "Cybersecurity / DevSecOps"
+    },
+    "Rdp": {
+      "title": "Free Windows RDP (GitHub Actions)",
+      "category": "Automation / Cloud Infrastructure",
+      "description": "Automated ephemeral Windows Remote Desktop runner built on GitHub Actions (6-hour session window). Dynamically generates randomized user credentials, configures firewall rules, and connects via Tailscale.",
+      "stack": ["GitHub Actions", "PowerShell", "Tailscale", "Windows RDP"]
+    }
+  },
+  "custom_projects": [
+    {
+      "title": "Code911.xo.je — AVIK IDE Studio",
+      "url": "https://code911.xo.je",
+      "category": "Web Application / Developer Utility",
+      "status": "Live",
+      "description": "Browser-based multi-language developer studio supporting C, C++, Python, and Java with a dark glassmorphism workspace, split-pane layout, command palette, code formatting, and integrated AI assistant.",
+      "stack": ["HTML5", "CSS3", "Tailwind CSS", "JavaScript", "PHP"],
+      "cta": "Explore Live Studio →"
+    },
+    {
+      "title": "avikmaji.xo.je — Personal Web Hub",
+      "url": "https://avikmaji.xo.je",
+      "category": "Web Platform / Portfolio",
+      "status": "Live",
+      "description": "Personal developer hub and web showcase serving as the central gateway to ongoing tools, web experiments, and direct contact channels.",
+      "stack": ["HTML5", "CSS3", "JavaScript", "PHP"],
+      "cta": "Visit Website →"
+    },
+    {
+      "title": "Telegram Course Selling Bot",
+      "url": "https://t.me/coursevault911_bot",
+      "category": "Telegram Bots / Python Automation",
+      "status": "Live Bot / Private Repo",
+      "description": "Automated Telegram bot engineered to streamline digital course browsing, structured order handling, and automated delivery directly inside Telegram.",
+      "stack": ["Python", "Telegram Bot API", "Automation"],
+      "cta": "Open Bot on Telegram →"
+    }
+  ]
+}
