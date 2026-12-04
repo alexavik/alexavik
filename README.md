@@ -6,8 +6,14 @@
 
 <div align="center">
 
+<a href="https://github.com/alexavik">
+  <img src="./assets/heatmap.svg" width="100%" alt="Activity Heatmap — @alexavik Contribution Stream" />
+</a>
+
+<br />
+
 <a href="https://avikmaji.xo.je">
-  <img src="./assets/hero.svg" width="100%" alt="Avik Maji (@alexavik) — Developer &amp; Cybersecurity Enthusiast" />
+  <img src="./assets/hero.svg" width="100%" alt="Avik Maji (@alexavik) — Animated Portrait &amp; Identity Matrix" />
 </a>
 
 <br /><br />

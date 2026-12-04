@@ -37,5 +37,5 @@ jobs:
       - name: Commit updated dashboard SVG
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
-          commit_message: "chore: refresh live GitHub telemetry dashboard"
-          file_pattern: "assets/dashboard.svg"
+          commit_message: "chore: refresh live GitHub telemetry and heatmap"
+          file_pattern: "assets/dashboard.svg assets/heatmap.svg"
