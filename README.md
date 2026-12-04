@@ -13,7 +13,7 @@
 <br />
 
 <a href="https://avikmaji.xo.je">
-  <img src="./assets/hero.svg" width="100%" alt="Avik Maji (@alexavik) — Animated Portrait &amp; Identity Matrix" />
+  <img src="./assets/portrait-hero.svg" width="100%" alt="Avik Maji (@alexavik) — Animated Portrait &amp; Identity Matrix" />
 </a>
 
 <br /><br />
